@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Расчёт заказа · Laser Sky — за 15 минут</title>
+<meta content="Рассчитайте стоимость изделия онлайн: выберите тип, материал, тираж и срок — пришлём ориентир и финальную смету за 15 минут." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="assets/styles.css" rel="stylesheet"/>
+</head>
+<body data-depth="0">
+<!-- N5 FLOATING PILL NAV -->
+<div id="site-header"></div>
+<main>
+<div class="container">
+<nav class="crumbs"><a href="index.html">Главная</a><span class="crumbs__sep">/</span><span class="crumbs__cur">Расчёт заказа</span></nav>
+</div>
+<section class="inner-hero">
+<div class="container">
+<span class="kicker">Расчёт заказа</span>
+<h1 class="inner-hero__title">Рассчитайте заказ за <em>15 минут</em></h1>
+<p class="inner-hero__sub">Опишите задачу — материал, тираж, срок. Пришлём ориентир, технологию и финальную смету.</p>
+</div>
+</section>
+<section class="section" id="calc-section">
+<div class="container">
+<div class="raschet__wrap">
+<div class="raschet__intro">
+<h2>Как работает расчёт</h2>
+<ol>
+<li>Выберите тип изделия</li>
+<li>Укажите материал, тираж, размер и срок</li>
+<li>Оставьте контакт — пришлём финальный расчёт за 15 минут</li>
+</ol>
+<p>Расчёт ориентировочный. Финальная стоимость зависит от макета — пришлите его или опишите задачу подробнее.</p>
+</div>
+<!-- Калькулятор -->
+<div class="calc" id="calc">
+<div class="calc__head">
+<div class="calc__title">Быстрый расчёт</div>
+<div aria-label="Шаги расчёта" class="calc__steps" role="tablist">
+<span class="calc__step is-active" data-step="1">1 · Тип</span>
+<span class="calc__step" data-step="2">2 · Параметры</span>
+<span class="calc__step" data-step="3">3 · Заявка</span>
+</div>
+</div>
+<!-- Step 1 -->
+<div class="calc__pane" data-pane="1">
+<p class="calc__q">Что нужно сделать?</p>
+<div class="calc__chips">
+<button class="chip" data-base="320" data-task="badges" data-unit="шт" type="button">Бейджи</button>
+<button class="chip" data-base="480" data-task="signs" data-unit="шт" type="button">Таблички</button>
+<button class="chip" data-base="240" data-task="shields" data-unit="шт" type="button">Шильды</button>
+<button class="chip" data-base="95" data-task="tokens" data-unit="шт" type="button">Номерки</button>
+<button class="chip" data-base="1200" data-task="awards" data-unit="шт" type="button">Награды</button>
+<button class="chip" data-base="180" data-task="souvenirs" data-unit="шт" type="button">Сувениры</button>
+<button class="chip" data-base="140" data-task="qr" data-unit="шт" type="button">QR-таблички</button>
+<button class="chip" data-base="0" data-task="custom" data-unit="" type="button">По макету</button>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="calc__pane" data-pane="2" hidden="">
+<div class="calc__row">
+<div class="field">
+<label for="calc-material">Материал</label>
+<select id="calc-material">
+<option value="1">Пластик / акрил</option>
+<option value="1.25">Алюминий анодированный</option>
+<option value="1.6">Латунь / нерж. сталь</option>
+<option value="2.4">Стекло / хрусталь (3D)</option>
+</select>
+</div>
+<div class="field">
+<label for="calc-qty">Тираж, шт</label>
+<input id="calc-qty" inputmode="numeric" min="1" type="number" value="100"/>
+</div>
+</div>
+<div class="calc__row">
+<div class="field">
+<label for="calc-size">Размер изделия</label>
+<select id="calc-size">
+<option value="0.85">до 50 × 50 мм</option>
+<option selected="" value="1">до 100 × 50 мм</option>
+<option value="1.4">до 200 × 100 мм</option>
+<option value="2">больше 200 мм</option>
+</select>
+</div>
+<div class="field">
+<label for="calc-rush">Срочность</label>
+<select id="calc-rush">
+<option selected="" value="1">Стандарт · 5–7 дней</option>
+<option value="1.3">Срочно · 2–3 дня (+30%)</option>
+<option value="1.6">Экспресс · 24 часа (+60%)</option>
+</select>
+</div>
+</div>
+<div class="calc__estimate">
+<span class="calc__estimate-lbl">Ориентир</span>
+<span class="calc__estimate-val" id="calc-result">от 32 000 ₽</span>
+</div>
+<div class="calc__nav">
+<button class="btn btn--secondary btn--sm" data-back="" type="button">← Назад</button>
+<button class="btn btn--primary btn--sm" data-next="" type="button">Дальше <span class="arrow">→</span></button>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="calc__pane" data-pane="3" hidden="">
+<p class="calc__q">Куда прислать расчёт?</p>
+<div class="calc__row">
+<div class="field">
+<label for="calc-name">Имя</label>
+<input autocomplete="given-name" id="calc-name" placeholder="Как обращаться" type="text"/>
+</div>
+<div class="field">
+<label for="calc-phone">Телефон</label>
+<input autocomplete="tel" id="calc-phone" placeholder="+7 ___ ___-__-__" type="tel"/>
+</div>
+</div>
+<label class="file-drop">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+            Перетащите макет или нажмите · PDF, AI, CDR, PNG
+            <input name="file" type="file"/>
+</label>
+<button class="form__submit" data-submit="" type="button">Получить расчёт <span class="arrow">→</span></button>
+<p class="form__legal">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой обработки персональных данных</a>.</p>
+</div>
+</div>
+<!-- /Калькулятор -->
+</div>
+</div>
+</section>
+<section class="section">
+<div class="container">
+<div class="cta-strip">
+<div><h3>Не уверены в параметрах?</h3><p>Опишите задачу — оценим за 15 минут.</p></div>
+<a class="btn btn--primary btn--lg" href="contacts.html">Связаться <span class="arrow">→</span></a>
+</div>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+<div id="site-mobilebar"></div>
+<script src="assets/partials.js"></script>
+<script src="assets/script.js"></script>
+</body>
+</html>

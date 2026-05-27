@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Услуги · Laser Sky — лазерная гравировка, резка, УФ-печать в Санкт-Петербурге</title>
+<meta name="description" content="6 технологий на собственных промышленных станках: лазерная гравировка, резка, УФ-печать, сублимация, печать по металлу, 3D-гравировка. Сочетаем под одну задачу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* ====== Локальные стили для services v2 ======
+   * Префикс svc- чтобы не конфликтовать с глобальными классами.
+   */
+
+  /* Sticky-навигация по странице */
+  .svc-toc {
+    position: sticky;
+    top: 84px;
+    z-index: 20;
+    background: oklch(99.5% 0 0 / 0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid oklch(91% 0.01 250);
+    margin: 0 0 var(--space-6);
+  }
+  .svc-toc__inner {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    padding: 14px 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .svc-toc__inner a {
+    color: oklch(50% 0.012 250);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .15s;
+  }
+  .svc-toc__inner a:hover { color: oklch(58% 0.215 263); }
+
+  /* S2 — подбор по задаче */
+  .task-picker {
+    background: oklch(97.5% 0.003 250);
+    border: 1px solid oklch(91% 0.01 250);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+  .task-picker__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-5);
+    margin-bottom: var(--space-5);
+    flex-wrap: wrap;
+  }
+  .task-picker__head h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .task-picker__lead { color: oklch(50% 0.012 250); margin: 6px 0 0; max-width: 520px; }
+  .task-picker__skip {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: oklch(58% 0.215 263);
+    text-decoration: none;
+    border-bottom: 1px dashed currentColor;
+    padding-bottom: 2px;
+  }
+  .task-picker__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .task-chip {
+    border: 1px solid oklch(86% 0.013 250);
+    background: oklch(99.5% 0 0);
+    color: var(--color-ink);
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .task-chip:hover {
+    border-color: oklch(58% 0.215 263);
+    color: oklch(58% 0.215 263);
+  }
+  .task-chip.is-active {
+    background: oklch(58% 0.215 263);
+    border-color: oklch(58% 0.215 263);
+    color: white;
+  }
+  .task-picker__hint {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px dashed oklch(86% 0.013 250);
+    font-size: 14px;
+    color: oklch(50% 0.012 250);
+    min-height: 24px;
+  }
+  .task-picker__hint b { color: oklch(58% 0.215 263); }
+
+  /* S3 — карточки технологий */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+  @media (max-width: 980px) { .tech-grid { grid-template-columns: 1fr; } }
+
+  .tech-card {
+    background: oklch(99.5% 0 0);
+    border: 1px solid oklch(91% 0.01 250);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color .2s, transform .2s;
+    position: relative;
+    scroll-margin-top: 140px;
+  }
+  .tech-card.is-best {
+    border-color: oklch(58% 0.215 263);
+    border-width: 2px;
+    padding: calc(var(--space-6) - 1px);
+    box-shadow: 0 12px 36px -18px oklch(58% 0.215 263 / 0.4);
+  }
+  .tech-card.is-alt {
+    border-color: oklch(72% 0.16 80);
+  }
+  .tech-card.is-dim {
+    opacity: 0.45;
+  }
+
+  .tech-card__rank {
+    position: absolute;
+    top: -12px;
+    left: var(--space-5);
+    background: oklch(58% 0.215 263);
+    color: white;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    display: none;
+  }
+  .tech-card.is-best .tech-card__rank { display: inline-block; }
+  .tech-card.is-alt .tech-card__rank {
+    display: inline-block;
+    background: oklch(72% 0.16 80);
+  }
+  .tech-card.is-best .tech-card__rank::before { content: "Лучший вариант"; }
+  .tech-card.is-alt .tech-card__rank::before { content: "Альтернатива"; }
+
+  .tech-card__media {
+    background: oklch(97.5% 0.003 250);
+    border-radius: var(--radius-md);
+    aspect-ratio: 16/7;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .tech-card__media svg { display: block; width: 100%; height: 100%; }
+
+  .tech-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .tech-card__count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: oklch(60% 0.012 250);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .tech-card__origin {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: oklch(58% 0.215 263);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 600;
+    background: oklch(95% 0.025 263);
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .tech-card__name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .tech-card__lead {
+    color: oklch(40% 0.012 250);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .tech-card__when, .tech-card__nope {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .tech-card__when b, .tech-card__nope b {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: oklch(50% 0.012 250);
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .tech-card__nope { color: oklch(50% 0.012 250); }
+
+  .tech-card__meta-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 14px 16px;
+    background: oklch(97.5% 0.003 250);
+    border-radius: var(--radius-md);
+    margin-top: 4px;
+  }
+  .tech-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tech-card__meta-key {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: oklch(55% 0.012 250);
+  }
+  .tech-card__meta-val {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .tech-card__applies {
+    font-size: 14px;
+    color: oklch(40% 0.012 250);
+    line-height: 1.7;
+  }
+  .tech-card__applies b {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: oklch(50% 0.012 250);
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .tech-card__applies a {
+    color: oklch(58% 0.215 263);
+    text-decoration: none;
+    border-bottom: 1px solid oklch(58% 0.215 263 / 0.3);
+    padding-bottom: 1px;
+  }
+  .tech-card__applies a:hover { border-bottom-color: currentColor; }
+
+  .tech-card__cta {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px dashed oklch(86% 0.013 250);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tech-card__price {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .tech-card__more {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: oklch(58% 0.215 263);
+    text-decoration: none;
+  }
+
+  /* S4 — комбо */
+  .combo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+  @media (max-width: 980px) { .combo-grid { grid-template-columns: 1fr; } }
+
+  .combo-card {
+    background: oklch(99.5% 0 0);
+    border: 1px solid oklch(91% 0.01 250);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .combo-card__chain {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .combo-card__step {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: oklch(95% 0.025 263);
+    color: oklch(40% 0.12 263);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .combo-card__plus {
+    color: oklch(60% 0.012 250);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    align-self: center;
+  }
+  .combo-card__title { font-family: var(--font-display); font-size: 20px; line-height: 1.25; margin: 0; }
+  .combo-card__desc { color: oklch(40% 0.012 250); font-size: 14px; line-height: 1.5; margin: 0; }
+  .combo-card__meta {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed oklch(86% 0.013 250);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: oklch(50% 0.012 250);
+    letter-spacing: 0.04em;
+  }
+
+  /* S5 — матрица */
+  .matrix-wrap {
+    overflow-x: auto;
+    border: 1px solid oklch(91% 0.01 250);
+    border-radius: var(--radius-md);
+  }
+  .matrix {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 880px;
+    font-size: 14px;
+  }
+  .matrix th, .matrix td {
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 1px solid oklch(94% 0.01 250);
+    border-right: 1px solid oklch(94% 0.01 250);
+  }
+  .matrix th {
+    background: oklch(97.5% 0.003 250);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: oklch(40% 0.012 250);
+    font-weight: 600;
+  }
+  .matrix tbody th {
+    text-align: left;
+    background: oklch(99% 0.003 250);
+    font-family: var(--font-body);
+    font-size: 14px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+  .matrix .m-yes { color: oklch(58% 0.215 263); font-weight: 600; }
+  .matrix .m-star { color: oklch(72% 0.16 80); font-weight: 700; font-size: 18px; }
+  .matrix .m-no { color: oklch(75% 0.005 250); }
+  .matrix-legend {
+    font-size: 13px;
+    color: oklch(50% 0.012 250);
+    margin-top: 12px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .matrix-legend span { font-family: var(--font-mono); }
+
+  /* Sticky-баннер «прототип» */
+  .draft-banner {
+    background: oklch(95% 0.05 80);
+    border-bottom: 1px solid oklch(72% 0.16 80);
+    padding: 10px 0;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: oklch(45% 0.12 60);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body data-depth="0">
+
+<div id="site-header"></div>
+
+<div class="draft-banner">Черновик v2 · не подключён к навигации · сравнить с <a href="services.html" style="color:inherit;text-decoration:underline">services.html</a></div>
+
+<main>
+
+<div class="container">
+  <nav class="crumbs"><a href="index.html">Главная</a><span class="crumbs__sep">/</span><span class="crumbs__cur">Услуги (черновик v2)</span></nav>
+</div>
+
+<!-- =========================================================
+     S1. INNER HERO — единая ось "6 технологий + 1 цех"
+     ========================================================= -->
+<section class="inner-hero">
+  <div class="container">
+    <div class="inner-hero__grid">
+      <div>
+        <span class="kicker">Технологии производства</span>
+        <h1 class="inner-hero__title">Лазерная гравировка, резка, УФ-печать и сублимация в <em>Санкт-Петербурге</em></h1>
+        <p class="inner-hero__sub">6 технологий на собственных промышленных станках. Сочетаем под одну задачу — резку, печать и гравировку в одном заказе, у одного менеджера.</p>
+        <div class="inner-hero__ctas">
+          <a class="btn btn--primary" href="raschet.html">Рассчитать заказ <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="inner-hero__specs">
+        <div class="inner-hero__spec"><span class="inner-hero__spec-key">Технологий</span><span class="inner-hero__spec-val">6</span></div>
+        <div class="inner-hero__spec"><span class="inner-hero__spec-key">Станков</span><span class="inner-hero__spec-val">9</span></div>
+        <div class="inner-hero__spec"><span class="inner-hero__spec-key">Материалов</span><span class="inner-hero__spec-val">40+</span></div>
+        <div class="inner-hero__spec"><span class="inner-hero__spec-key">Опыт цеха</span><span class="inner-hero__spec-val">с 2014</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     TOC — sticky-навигация по странице
+     ========================================================= -->
+<div class="svc-toc">
+  <div class="container">
+    <div class="svc-toc__inner">
+      <a href="#picker">Подбор по задаче</a>
+      <a href="#tech">6 технологий</a>
+      <a href="#combo">Комбо-задачи</a>
+      <a href="#matrix">Матрица</a>
+      <a href="#cta">Расчёт</a>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     S2. ПОДБОР ПО ЗАДАЧЕ
+     ========================================================= -->
+<section class="section section--tight" id="picker">
+  <div class="container">
+    <div class="task-picker">
+      <div class="task-picker__head">
+        <div>
+          <span class="kicker">Шаг 1 — Выбор</span>
+          <h2>Какая технология вам нужна? Выберите задачу</h2>
+          <p class="task-picker__lead">Если вы не знаете терминологию — отметьте, что нужно сделать, и мы подсветим 1–2 подходящие технологии в карточках ниже.</p>
+        </div>
+        <a href="raschet.html" class="task-picker__skip">Я не знаю → пусть подберут за меня</a>
+      </div>
+
+      <div class="task-picker__chips" id="task-chips">
+        <button type="button" class="task-chip" data-task="logo-metal">Логотип на металле</button>
+        <button type="button" class="task-chip" data-task="color-souvenir">Цветная картинка на сувенире</button>
+        <button type="button" class="task-chip" data-task="textile">Печать на ткани</button>
+        <button type="button" class="task-chip" data-task="acrylic">Прозрачный акрил по форме</button>
+        <button type="button" class="task-chip" data-task="serial">Серийная маркировка / QR</button>
+        <button type="button" class="task-chip" data-task="award3d">Награда премиум, в стекле</button>
+      </div>
+
+      <p class="task-picker__hint" id="task-hint">Выберите задачу — подсветим подходящие технологии ↓</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     S3. ШЕСТЬ ТЕХНОЛОГИЙ — подробно
+     ========================================================= -->
+<section class="section" id="tech">
+  <div class="container">
+    <header class="section-head">
+      <span class="kicker">6 технологий</span>
+      <h2>Каждая — под свой класс задач</h2>
+      <p>В каждой карточке: когда выбирать, на чём работает, типовые изделия и ориентир по цене.</p>
+    </header>
+
+    <div class="tech-grid">
+
+      <!-- 1. Лазерная гравировка -->
+      <article class="tech-card" id="tech-engraving" data-tech="engraving">
+        <span class="tech-card__rank"></span>
+        <div class="tech-card__media">
+          <svg viewBox="0 0 400 175" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="175" fill="oklch(97.5% 0.003 250)"/>
+            <defs><pattern id="g-eng" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="oklch(91% 0.01 250)" stroke-width="0.5"/></pattern></defs>
+            <rect width="400" height="175" fill="url(#g-eng)"/>
+            <g transform="translate(200 88)">
+              <rect x="-90" y="-40" width="180" height="80" rx="6" fill="none" stroke="oklch(58% 0.215 263)" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.6"/>
+              <line x1="-70" y1="-18" x2="70" y2="-18" stroke="oklch(40% 0.05 263)" stroke-width="3" opacity="0.5"/>
+              <line x1="-60" y1="-4" x2="60" y2="-4" stroke="oklch(40% 0.05 263)" stroke-width="2.5" opacity="0.4"/>
+              <line x1="-50" y1="10" x2="50" y2="10" stroke="oklch(40% 0.05 263)" stroke-width="2" opacity="0.3"/>
+              <line x1="-40" y1="22" x2="40" y2="22" stroke="oklch(40% 0.05 263)" stroke-width="1.5" opacity="0.25"/>
+            </g>
+            <text x="14" y="167" font-family="JetBrains Mono" font-size="9" fill="oklch(55% 0.012 250)" opacity="0.6" letter-spacing="1">ENGRAVING · 0.05 mm precision</text>
+          </svg>
+        </div>
+        <div class="tech-card__top">
+          <span class="tech-card__count">Технология 1 / 6</span>
+          <span class="tech-card__origin">Точность 0,05 мм</span>
+        </div>
+        <h3 class="tech-card__name">Лазерная гравировка</h3>
+        <p class="tech-card__lead">Контрастная стойкая маркировка без расходников и износа. Работает по металлу, стеклу, коже, дереву, акрилу.</p>
+        <p class="tech-card__when"><b>Когда выбрать</b>Логотип, имя или серийный номер на металле, стекле, коже, дереве. Глубина до 2 мм. Стойко к улице, химии, истиранию.</p>
+        <p class="tech-card__nope"><b>Не подходит</b>Цветная графика, печать на ткани, изделия с прозрачным верхним слоем.</p>
+        <div class="tech-card__meta-row">
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Поле</span><span class="tech-card__meta-val">600 × 400 мм</span></div>
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Срок</span><span class="tech-card__meta-val">3–5 дней</span></div>
+        </div>
+        <p class="tech-card__applies"><b>Куда применяется</b><a href="product/badges.html">Бейджи</a> · <a href="product/shields.html">Шильды</a> · <a href="product/awards.html">Награды</a> · <a href="product/qr.html">QR-таблички</a></p>
+        <div class="tech-card__cta">
+          <span class="tech-card__price">от 350 ₽ / см²</span>
+          <a class="tech-card__more" href="service/engraving.html">Подробнее →</a>
+        </div>
+      </article>
+
+      <!-- 2. Лазерная резка -->
+      <article class="tech-card" id="tech-cutting" data-tech="cutting">
+        <span class="tech-card__rank"></span>
+        <div class="tech-card__media">
+          <svg viewBox="0 0 400 175" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="175" fill="oklch(97.5% 0.003 250)"/>
+            <defs><pattern id="g-cut" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="oklch(91% 0.01 250)" stroke-width="0.5"/></pattern></defs>
+            <rect width="400" height="175" fill="url(#g-cut)"/>
+            <g transform="translate(200 88)">
+              <path d="M -80 -36 L 80 -36 L 100 0 L 80 36 L -80 36 L -100 0 Z" fill="oklch(95% 0.01 250)" stroke="oklch(58% 0.215 263)" stroke-width="1.6" stroke-dasharray="3 4"/>
+              <circle cx="-60" cy="0" r="6" fill="none" stroke="oklch(58% 0.215 263)" stroke-width="1.2"/>
+              <circle cx="0" cy="0" r="6" fill="none" stroke="oklch(58% 0.215 263)" stroke-width="1.2"/>
+              <circle cx="60" cy="0" r="6" fill="none" stroke="oklch(58% 0.215 263)" stroke-width="1.2"/>
+            </g>
+            <text x="14" y="167" font-family="JetBrains Mono" font-size="9" fill="oklch(55% 0.012 250)" opacity="0.6" letter-spacing="1">CUTTING · 700 × 1000 mm</text>
+          </svg>
+        </div>
+        <div class="tech-card__top">
+          <span class="tech-card__count">Технология 2 / 6</span>
+          <span class="tech-card__origin">Поле 700 × 1000</span>
+        </div>
+        <h3 class="tech-card__name">Лазерная резка</h3>
+        <p class="tech-card__lead">Точные формы и контуры без оплавлений и заусенцев. Любой контур из векторного макета.</p>
+        <p class="tech-card__when"><b>Когда выбрать</b>Сложные формы из акрила, фанеры, тонкого металла. Декоративные панели, навигация, фигуры, объёмные элементы.</p>
+        <p class="tech-card__nope"><b>Не подходит</b>Толстый металл (>3 мм), цветная графика на готовое изделие, объёмная гравировка.</p>
+        <div class="tech-card__meta-row">
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Акрил</span><span class="tech-card__meta-val">до 20 мм</span></div>
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Срок</span><span class="tech-card__meta-val">3–7 дней</span></div>
+        </div>
+        <p class="tech-card__applies"><b>Куда применяется</b><a href="product/signs.html">Таблички</a> · <a href="product/custom.html">Нестандарт по макету</a> · акрил и фанера на заказ · фигуры и стенды</p>
+        <div class="tech-card__cta">
+          <span class="tech-card__price">от 12 ₽ / погонный метр</span>
+          <a class="tech-card__more" href="service/cutting.html">Подробнее →</a>
+        </div>
+      </article>
+
+      <!-- 3. УФ-печать -->
+      <article class="tech-card" id="tech-uv" data-tech="uv-print">
+        <span class="tech-card__rank"></span>
+        <div class="tech-card__media">
+          <svg viewBox="0 0 400 175" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="175" fill="oklch(97.5% 0.003 250)"/>
+            <defs><pattern id="g-uv" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="oklch(91% 0.01 250)" stroke-width="0.5"/></pattern></defs>
+            <rect width="400" height="175" fill="url(#g-uv)"/>
+            <g transform="translate(200 88)">
+              <rect x="-100" y="-44" width="200" height="88" rx="6" fill="oklch(94% 0.025 263)" stroke="oklch(58% 0.215 263)" stroke-width="1.5"/>
+              <circle cx="-50" cy="0" r="22" fill="oklch(72% 0.16 30)" opacity="0.7"/>
+              <circle cx="-20" cy="0" r="22" fill="oklch(72% 0.16 145)" opacity="0.7"/>
+              <circle cx="10" cy="0" r="22" fill="oklch(72% 0.16 240)" opacity="0.7"/>
+              <rect x="40" y="-22" width="44" height="44" rx="2" fill="oklch(58% 0.215 263)" opacity="0.85"/>
+            </g>
+            <text x="14" y="167" font-family="JetBrains Mono" font-size="9" fill="oklch(55% 0.012 250)" opacity="0.6" letter-spacing="1">UV-PRINT · full color + white</text>
+          </svg>
+        </div>
+        <div class="tech-card__top">
+          <span class="tech-card__count">Технология 3 / 6</span>
+          <span class="tech-card__origin">Полный цвет + белила</span>
+        </div>
+        <h3 class="tech-card__name">УФ-печать</h3>
+        <p class="tech-card__lead">Полноцветная печать на жёстких поверхностях. Плоская и цилиндрическая, с выборочным лаком.</p>
+        <p class="tech-card__when"><b>Когда выбрать</b>Цветной логотип, фото, градиенты на сувенирах, акриле, дереве, металле. Печать на кружках и флягах. Тиражи от 1 шт.</p>
+        <p class="tech-card__nope"><b>Не подходит</b>Текстиль и ткани — там сублимация. Долговечная промышленная маркировка под открытым небом — там гравировка.</p>
+        <div class="tech-card__meta-row">
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Поле</span><span class="tech-card__meta-val">900 × 600 мм</span></div>
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Срок</span><span class="tech-card__meta-val">2–5 дней</span></div>
+        </div>
+        <p class="tech-card__applies"><b>Куда применяется</b><a href="product/souvenirs.html">Сувениры</a> · <a href="product/signs.html">Таблички</a> · <a href="product/custom.html">Печать на готовых изделиях</a></p>
+        <div class="tech-card__cta">
+          <span class="tech-card__price">от 80 ₽ / см²</span>
+          <a class="tech-card__more" href="service/uv-print.html">Подробнее →</a>
+        </div>
+      </article>
+
+      <!-- 4. Сублимация -->
+      <article class="tech-card" id="tech-sublim" data-tech="sublimation">
+        <span class="tech-card__rank"></span>
+        <div class="tech-card__media">
+          <svg viewBox="0 0 400 175" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="175" fill="oklch(97.5% 0.003 250)"/>
+            <defs><pattern id="g-sub" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="oklch(91% 0.01 250)" stroke-width="0.5"/></pattern></defs>
+            <rect width="400" height="175" fill="url(#g-sub)"/>
+            <g transform="translate(200 88)">
+              <path d="M -70 -40 L 70 -40 L 80 40 L -80 40 Z" fill="oklch(96% 0.015 240)" stroke="oklch(58% 0.215 263)" stroke-width="1.4"/>
+              <path d="M -60 -25 Q -30 -50 0 -30 T 60 -20" stroke="oklch(72% 0.16 30)" stroke-width="2.5" fill="none" opacity="0.7"/>
+              <path d="M -55 0 Q -25 -20 5 -5 T 60 5" stroke="oklch(72% 0.16 145)" stroke-width="2.5" fill="none" opacity="0.7"/>
+              <path d="M -50 20 Q -20 5 10 15 T 65 25" stroke="oklch(72% 0.16 240)" stroke-width="2.5" fill="none" opacity="0.7"/>
+            </g>
+            <text x="14" y="167" font-family="JetBrains Mono" font-size="9" fill="oklch(55% 0.012 250)" opacity="0.6" letter-spacing="1">SUBLIMATION · into the material</text>
+          </svg>
+        </div>
+        <div class="tech-card__top">
+          <span class="tech-card__count">Технология 4 / 6</span>
+          <span class="tech-card__origin">Печать в материал</span>
+        </div>
+        <h3 class="tech-card__name">Сублимация</h3>
+        <p class="tech-card__lead">Изображение переходит внутрь материала под действием тепла и пара. Не царапается и не трескается.</p>
+        <p class="tech-card__when"><b>Когда выбрать</b>Печать на текстиле — футболки, флаги, спецодежда. Кружки, чехлы, сублимационные заготовки. Серийная одежда с символикой.</p>
+        <p class="tech-card__nope"><b>Не подходит</b>Печать на металле без специального покрытия. Прозрачные подложки. Тёмные ткани без подложки.</p>
+        <div class="tech-card__meta-row">
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Пресс</span><span class="tech-card__meta-val">400 × 600 мм</span></div>
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Срок</span><span class="tech-card__meta-val">2–4 дня</span></div>
+        </div>
+        <p class="tech-card__applies"><b>Куда применяется</b>Корпоративная одежда · <a href="product/souvenirs.html">Сувениры</a> · флаги · спортивная форма</p>
+        <div class="tech-card__cta">
+          <span class="tech-card__price">от 250 ₽ / изделие</span>
+          <a class="tech-card__more" href="service/sublimation.html">Подробнее →</a>
+        </div>
+      </article>
+
+      <!-- 5. Печать по металлу -->
+      <article class="tech-card" id="tech-metal" data-tech="metal-print">
+        <span class="tech-card__rank"></span>
+        <div class="tech-card__media">
+          <svg viewBox="0 0 400 175" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="175" fill="oklch(97.5% 0.003 250)"/>
+            <defs><pattern id="g-mtl" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="oklch(91% 0.01 250)" stroke-width="0.5"/></pattern></defs>
+            <rect width="400" height="175" fill="url(#g-mtl)"/>
+            <g transform="translate(200 88)">
+              <rect x="-90" y="-36" width="180" height="72" rx="3" fill="oklch(88% 0.005 250)" stroke="oklch(50% 0.012 250)" stroke-width="1.4"/>
+              <circle cx="-78" cy="-24" r="3" fill="oklch(50% 0.012 250)"/>
+              <circle cx="78" cy="-24" r="3" fill="oklch(50% 0.012 250)"/>
+              <circle cx="-78" cy="24" r="3" fill="oklch(50% 0.012 250)"/>
+              <circle cx="78" cy="24" r="3" fill="oklch(50% 0.012 250)"/>
+              <text x="0" y="-2" text-anchor="middle" font-family="JetBrains Mono" font-size="14" fill="oklch(20% 0.04 250)" font-weight="700">MODEL-2026</text>
+              <text x="0" y="18" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="oklch(40% 0.05 263)" letter-spacing="2">S/N 047 · 220V · 50Hz</text>
+            </g>
+            <text x="14" y="167" font-family="JetBrains Mono" font-size="9" fill="oklch(55% 0.012 250)" opacity="0.6" letter-spacing="1">METAL-PRINT · industrial grade</text>
+          </svg>
+        </div>
+        <div class="tech-card__top">
+          <span class="tech-card__count">Технология 5 / 6</span>
+          <span class="tech-card__origin">Промышленная стойкость</span>
+        </div>
+        <h3 class="tech-card__name">Печать по металлу</h3>
+        <p class="tech-card__lead">Печать с подплавлением в специальный слой на металле. Долговечная и стойкая.</p>
+        <p class="tech-card__when"><b>Когда выбрать</b>Шильды и таблички промышленной маркировки. Алюминий, нерж., латунь. Стойкость к температуре, химии, истиранию, УФ.</p>
+        <p class="tech-card__nope"><b>Не подходит</b>Если нужна объёмная гравировка — там лазер. Если декоративное изделие — там УФ-печать.</p>
+        <div class="tech-card__meta-row">
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Стойкость</span><span class="tech-card__meta-val">улица · химия</span></div>
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Срок</span><span class="tech-card__meta-val">3–6 дней</span></div>
+        </div>
+        <p class="tech-card__applies"><b>Куда применяется</b><a href="product/shields.html">Шильды</a> · <a href="product/qr.html">QR-таблички</a> · маркировка оборудования</p>
+        <div class="tech-card__cta">
+          <span class="tech-card__price">от 140 ₽ / см²</span>
+          <a class="tech-card__more" href="service/metal-print.html">Подробнее →</a>
+        </div>
+      </article>
+
+      <!-- 6. 3D-гравировка -->
+      <article class="tech-card" id="tech-3d" data-tech="3d-engraving">
+        <span class="tech-card__rank"></span>
+        <div class="tech-card__media">
+          <svg viewBox="0 0 400 175" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="175" fill="oklch(97.5% 0.003 250)"/>
+            <defs><pattern id="g-3d" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="oklch(91% 0.01 250)" stroke-width="0.5"/></pattern></defs>
+            <rect width="400" height="175" fill="url(#g-3d)"/>
+            <g transform="translate(200 88)">
+              <path d="M -50 50 L -50 -50 L 50 -50 L 50 50 Z" fill="oklch(95% 0.015 240 / 0.4)" stroke="oklch(58% 0.215 263)" stroke-width="1.4"/>
+              <path d="M -50 -50 L -20 -70 L 80 -70 L 50 -50" fill="oklch(92% 0.02 240 / 0.4)" stroke="oklch(58% 0.215 263)" stroke-width="1.4"/>
+              <path d="M 50 -50 L 80 -70 L 80 30 L 50 50" fill="oklch(93% 0.015 240 / 0.4)" stroke="oklch(58% 0.215 263)" stroke-width="1.4"/>
+              <g opacity="0.6">
+                <circle cx="-15" cy="0" r="2.5" fill="oklch(58% 0.215 263)"/>
+                <circle cx="5" cy="-10" r="2.5" fill="oklch(58% 0.215 263)"/>
+                <circle cx="20" cy="5" r="2.5" fill="oklch(58% 0.215 263)"/>
+                <circle cx="-5" cy="15" r="2.5" fill="oklch(58% 0.215 263)"/>
+                <circle cx="10" cy="-25" r="2.5" fill="oklch(58% 0.215 263)"/>
+              </g>
+            </g>
+            <text x="14" y="167" font-family="JetBrains Mono" font-size="9" fill="oklch(55% 0.012 250)" opacity="0.6" letter-spacing="1">3D · inside glass · CERION C-JET</text>
+          </svg>
+        </div>
+        <div class="tech-card__top">
+          <span class="tech-card__count">Технология 6 / 6</span>
+          <span class="tech-card__origin">Германия · CERION</span>
+        </div>
+        <h3 class="tech-card__name">3D-гравировка в стекле</h3>
+        <p class="tech-card__lead">Объёмное изображение прямо внутри стекла или хрусталя. Лазер пробивает точки в массиве материала.</p>
+        <p class="tech-card__when"><b>Когда выбрать</b>Премиум-награды, эксклюзивные сувениры, имиджевые подарки. Юбилейные изделия. Когда нужно «вау».</p>
+        <p class="tech-card__nope"><b>Не подходит</b>Серийные тиражи (медленная технология). Изделия не из прозрачного стекла/хрусталя.</p>
+        <div class="tech-card__meta-row">
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Объём</span><span class="tech-card__meta-val">300×300×150</span></div>
+          <div class="tech-card__meta"><span class="tech-card__meta-key">Срок</span><span class="tech-card__meta-val">5–10 дней</span></div>
+        </div>
+        <p class="tech-card__applies"><b>Куда применяется</b><a href="product/awards.html">Награды</a> · юбилейные подарки · корпоративные сувениры премиум</p>
+        <div class="tech-card__cta">
+          <span class="tech-card__price">от 1 800 ₽ / шт</span>
+          <a class="tech-card__more" href="service/3d-engraving.html">Подробнее →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     S4. КОМБО-ЗАДАЧИ
+     ========================================================= -->
+<section class="section section--alt" id="combo">
+  <div class="container">
+    <header class="section-head">
+      <span class="kicker">Главное отличие</span>
+      <h2>Когда задача требует нескольких технологий — делаем под одним заказом</h2>
+      <p>Один менеджер, один цех, один срок. Не нужно искать трёх подрядчиков.</p>
+    </header>
+
+    <div class="combo-grid">
+
+      <div class="combo-card">
+        <div class="combo-card__chain">
+          <span class="combo-card__step">Резка фанеры</span>
+          <span class="combo-card__plus">+</span>
+          <span class="combo-card__step">УФ-печать</span>
+          <span class="combo-card__plus">+</span>
+          <span class="combo-card__step">Гравировка</span>
+        </div>
+        <h3 class="combo-card__title">Стенд для выставки</h3>
+        <p class="combo-card__desc">Корпус из фанеры с лазерной резкой, цветной логотип УФ-печатью, гравированные таблички спикеров. Всё сделали за 6 дней — один заказ.</p>
+        <p class="combo-card__meta">3 технологии · 6 дней · 1 менеджер</p>
+      </div>
+
+      <div class="combo-card">
+        <div class="combo-card__chain">
+          <span class="combo-card__step">Сублимация</span>
+          <span class="combo-card__plus">+</span>
+          <span class="combo-card__step">Гравировка</span>
+        </div>
+        <h3 class="combo-card__title">Кружка к юбилею</h3>
+        <p class="combo-card__desc">Полноцветное фото сублимацией на корпус кружки, имя получателя — гравировкой на ручке. Один цех, единый внешний вид.</p>
+        <p class="combo-card__meta">2 технологии · 3 дня · от 1 шт</p>
+      </div>
+
+      <div class="combo-card">
+        <div class="combo-card__chain">
+          <span class="combo-card__step">Резка нержавейки</span>
+          <span class="combo-card__plus">+</span>
+          <span class="combo-card__step">Гравировка</span>
+        </div>
+        <h3 class="combo-card__title">Шильд оборудования</h3>
+        <p class="combo-card__desc">Точная резка из нержавеющей стали, глубокая лазерная гравировка серийного номера и модели. Стойкость к улице, химии, истиранию.</p>
+        <p class="combo-card__meta">2 технологии · 5 дней · точность 0,05 мм</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     S5. МАТРИЦА ТЕХНОЛОГИЯ × МАТЕРИАЛ
+     ========================================================= -->
+<section class="section" id="matrix">
+  <div class="container">
+    <header class="section-head">
+      <span class="kicker">Для технических специалистов</span>
+      <h2>Что на чём работает — компактно</h2>
+      <p>Если знаете терминологию — выберите технологию по материалу за несколько секунд.</p>
+    </header>
+
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th style="text-align:left">Технология ↓ &nbsp; Материал →</th>
+            <th>Металл</th>
+            <th>Акрил</th>
+            <th>Дерево</th>
+            <th>Стекло</th>
+            <th>Кожа</th>
+            <th>Текстиль</th>
+            <th>Пластик</th>
+            <th>Сувенир</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Лазерная гравировка</th>
+            <td class="m-star">★</td>
+            <td class="m-yes">✓</td>
+            <td class="m-yes">✓</td>
+            <td class="m-yes">✓</td>
+            <td class="m-yes">✓</td>
+            <td class="m-no">−</td>
+            <td class="m-yes">✓</td>
+            <td class="m-yes">✓</td>
+          </tr>
+          <tr>
+            <th>Лазерная резка</th>
+            <td class="m-yes">✓</td>
+            <td class="m-star">★</td>
+            <td class="m-star">★</td>
+            <td class="m-no">−</td>
+            <td class="m-yes">✓</td>
+            <td class="m-no">−</td>
+            <td class="m-yes">✓</td>
+            <td class="m-no">−</td>
+          </tr>
+          <tr>
+            <th>УФ-печать</th>
+            <td class="m-yes">✓</td>
+            <td class="m-star">★</td>
+            <td class="m-yes">✓</td>
+            <td class="m-yes">✓</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-yes">✓</td>
+            <td class="m-star">★</td>
+          </tr>
+          <tr>
+            <th>Сублимация</th>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-star">★</td>
+            <td class="m-no">−</td>
+            <td class="m-yes">✓</td>
+          </tr>
+          <tr>
+            <th>Печать по металлу</th>
+            <td class="m-star">★</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+          </tr>
+          <tr>
+            <th>3D-гравировка</th>
+            <td class="m-no">−</td>
+            <td class="m-yes">✓</td>
+            <td class="m-no">−</td>
+            <td class="m-star">★</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+            <td class="m-no">−</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="matrix-legend">
+      <span><b class="m-star">★</b> — лучший выбор для материала</span>
+      <span><b class="m-yes">✓</b> — подходит</span>
+      <span><b class="m-no">−</b> — не работает</span>
+    </p>
+  </div>
+</section>
+
+<!-- =========================================================
+     S6. ФИНАЛЬНЫЙ CTA
+     ========================================================= -->
+<section class="section section--alt" id="cta">
+  <div class="container">
+    <div class="cta-strip">
+      <div>
+        <h3>Не уверены в технологии — опишите задачу</h3>
+        <p>Подберём подходящую (или комбинацию), назовём срок и ориентир по цене за 15 минут в рабочее время.</p>
+      </div>
+      <a class="btn btn--primary btn--lg" href="raschet.html">Рассчитать заказ <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="site-footer"></div>
+<div id="site-mobilebar"></div>
+
+<script src="assets/partials.js"></script>
+<script src="assets/script.js"></script>
+
+<script>
+  /* S2 task-picker logic */
+  (() => {
+    const TASK_MAP = {
+      'logo-metal':     { best: ['engraving'], alt: ['metal-print'], hint: '<b>Логотип на металле</b> — лучший выбор гравировка, альтернатива печать по металлу для серийной маркировки.' },
+      'color-souvenir': { best: ['uv-print'], alt: ['sublimation'], hint: '<b>Цветной сувенир</b> — УФ-печать для жёстких поверхностей, сублимация для готовых заготовок (кружки, флаги).' },
+      'textile':        { best: ['sublimation'], alt: [], hint: '<b>Печать на ткани</b> — только сублимация. УФ-печать на текстиле не работает.' },
+      'acrylic':        { best: ['cutting'], alt: ['engraving', 'uv-print'], hint: '<b>Прозрачный акрил</b> — резка для формы, гравировка для логотипа, УФ-печать для цветной графики.' },
+      'serial':         { best: ['engraving'], alt: ['metal-print'], hint: '<b>Серийная маркировка / QR</b> — лазерная гравировка волоконным лазером, альтернатива печать по металлу.' },
+      'award3d':        { best: ['3d-engraving'], alt: ['engraving'], hint: '<b>Премиум-награда в стекле</b> — 3D-гравировка лучший выбор, обычная гравировка дешевле и для плоских.' },
+    };
+
+    const chips = document.querySelectorAll('.task-chip');
+    const cards = document.querySelectorAll('.tech-card');
+    const hint = document.getElementById('task-hint');
+
+    const reset = () => {
+      cards.forEach(c => c.classList.remove('is-best', 'is-alt', 'is-dim'));
+    };
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const wasActive = chip.classList.contains('is-active');
+        chips.forEach(c => c.classList.remove('is-active'));
+        reset();
+        if (wasActive) {
+          hint.innerHTML = 'Выберите задачу — подсветим подходящие технологии ↓';
+          return;
+        }
+        chip.classList.add('is-active');
+        const config = TASK_MAP[chip.dataset.task];
+        if (!config) return;
+        cards.forEach(c => {
+          const t = c.dataset.tech;
+          if (config.best.includes(t)) c.classList.add('is-best');
+          else if (config.alt.includes(t)) c.classList.add('is-alt');
+          else c.classList.add('is-dim');
+        });
+        hint.innerHTML = config.hint;
+        // Прокрутка к первой выделенной карточке
+        const firstBest = document.querySelector('.tech-card.is-best');
+        if (firstBest) firstBest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

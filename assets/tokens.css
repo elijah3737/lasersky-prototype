@@ -1,0 +1,90 @@
+/* Hallmark · tokens · Laser Sky v3
+ * macrostructure: Bento Grid · genre: modern-minimal · theme: locked-client
+ * paper-band: light  ·  display-style: geometric-sans  ·  accent-hue: cool
+ */
+
+:root {
+  /* paper / surface */
+  --color-paper:        oklch(99.5% 0 0);       /* #FFFFFF */
+  --color-paper-2:      oklch(97.5% 0.003 250); /* #F7F9FC */
+  --color-paper-3:      oklch(95.5% 0.005 250); /* surface alt */
+
+  /* ink */
+  --color-ink:          oklch(20% 0.04 250);    /* #0B1A3A — deep navy */
+  --color-body:         oklch(28% 0.02 250);    /* #1F2937 */
+  --color-muted:        oklch(50% 0.012 250);   /* #6B7280 */
+
+  /* border */
+  --color-border:       oklch(91% 0.005 250);   /* #E5E7EB */
+  --color-border-soft:  oklch(94% 0.005 250);
+
+  /* accent — locked to client brand #1E5EFF */
+  --color-accent:       oklch(58% 0.215 263);   /* #1E5EFF */
+  --color-accent-hover: oklch(50% 0.21 263);    /* #1747CC */
+  --color-accent-soft:  oklch(96% 0.04 263);    /* #EBF1FF */
+
+  /* status */
+  --color-live:         oklch(72% 0.16 145);    /* working/live indicator */
+
+  /* dark ink for inverted blocks */
+  --color-ink-2:        oklch(35% 0.04 250);    /* dividers on dark */
+  --color-ink-muted:    oklch(70% 0.02 250);
+
+  /* fonts */
+  --font-display: "Inter", "Inter Tight", system-ui, -apple-system, sans-serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* type scale */
+  --text-display:   clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  --text-display-s: clamp(2rem, 1.4rem + 2vw, 3rem);
+  --text-3xl:       clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  --text-2xl:       clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
+  --text-xl:        1.125rem;
+  --text-base:      1rem;
+  --text-sm:        0.875rem;
+  --text-xs:        0.8125rem;
+  --text-2xs:       0.75rem;
+
+  /* spacing · 4pt */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.5rem;
+  --space-6:  2rem;
+  --space-7:  3rem;
+  --space-8:  4rem;
+  --space-9:  6rem;
+  --space-10: 8rem;
+
+  /* radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* easings */
+  --ease-out:    cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in:     cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* durations */
+  --dur-fast: 150ms;
+  --dur-med:  220ms;
+  --dur-slow: 350ms;
+
+  /* container */
+  --container-w:    1280px;
+  --container-px-d: 80px;
+  --container-px-m: 24px;
+
+  /* shadows */
+  --shadow-1: 0 1px 2px rgba(11, 26, 58, 0.04), 0 8px 24px rgba(11, 26, 58, 0.06);
+  --shadow-2: 0 2px 4px rgba(11, 26, 58, 0.06), 0 16px 40px rgba(11, 26, 58, 0.10);
+
+  /* rules */
+  --rule:      1px solid var(--color-border);
+  --rule-soft: 1px solid var(--color-border-soft);
+}
